@@ -1,0 +1,6 @@
+.product-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; align-items: end; background: #fff; padding: 20px; border-radius: 8px; }
+.product-form label { display: flex; flex-direction: column; gap: 6px; }
+.product-form input { font: inherit; width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 6px; }
+td { padding: 12px 20px; border-bottom: 1px solid #eee; }
+td button { padding: 6px 12px; }
+.error { margin: 0; color: #a40000; font-weight: 700; }
