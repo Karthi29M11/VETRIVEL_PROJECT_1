@@ -31,8 +31,8 @@ public class ProductsController(AppDbContext db) : ControllerBase
     {
         var product = await db.Products.FindAsync(id);
         if (product is null) return NotFound("Product not found.");
-        if (await db.Set<InvoiceItem>().AnyAsync(i => i.ProductId == id))
-            return Conflict("This product is on a bill, so it can't be deleted.");
+        if (await db.Set<InvoiceItem>().AnyAsync(i => i.ProductId == id) || await db.PurchaseItems.AnyAsync(i => i.ProductId == id))
+            return Conflict("This product is on a bill or a purchase, so it can't be deleted.");
         db.Products.Remove(product);
         await db.SaveChangesAsync();
         return NoContent();
@@ -43,7 +43,7 @@ public class ProductsController(AppDbContext db) : ControllerBase
         p.Barcode = p.Barcode.Trim();
         p.Name = p.Name.Trim();
         if (p.Barcode == "" || p.Name == "") return BadRequest("Barcode and name are required.");
-        if (p.Price < 0 || p.Stock < 0 || p.GstPercent < 0) return BadRequest("Numbers can't be negative.");
+        if (p.Price < 0 || p.PurchasePrice < 0 || p.Stock < 0 || p.GstPercent < 0) return BadRequest("Numbers can't be negative.");
         if (await db.Products.AnyAsync(x => x.Barcode == p.Barcode && x.Id != p.Id))
             return Conflict("This barcode is already used.");
         db.Products.Update(p); // adds when Id is 0
