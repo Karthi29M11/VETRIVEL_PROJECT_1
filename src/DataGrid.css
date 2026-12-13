@@ -1,0 +1,17 @@
+.grid { background: #fff; border-radius: 10px; overflow: hidden; border-top: 4px solid var(--gold); box-shadow: 0 8px 28px rgba(107, 18, 48, 0.1); }
+.grid-bar, .grid-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; }
+.grid-bar select, .grid-search { font: inherit; padding: 8px 10px; border: 1px solid #bbb; border-radius: 6px; transition: box-shadow 0.2s, border-color 0.2s; }
+.grid-search { min-width: 240px; }
+.grid-scroll { overflow: auto; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+.grid-scroll th { position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+.grid-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.grid-scroll::-webkit-scrollbar-thumb { background: var(--maroon); border-radius: 8px; border: 2px solid #fff; }
+.grid-scroll::-webkit-scrollbar-track { background: #f3ece3; }
+.pager { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pager button { padding: 6px 12px; background: #f1ebe3; }
+.pager button.on { background: linear-gradient(135deg, var(--gold), #f3cf7a); color: var(--maroon); font-weight: 700; animation: pop 0.3s ease; }
+.pager button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.card-link { text-align: left; font: inherit; color: inherit; background: #fff; cursor: pointer; }
+.card-link small { display: block; margin-top: 4px; color: #666; }
+.danger { color: #a40000 !important; }

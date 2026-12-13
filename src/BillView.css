@@ -1,0 +1,39 @@
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(20, 10, 15, 0.75); overflow: auto; padding: 16px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 794px; margin: 0 auto; color: #fff; }
+.toolbar button { padding: 10px 16px; }
+.toolbar button.on { background: var(--gold); font-weight: 700; }
+.toolbar span { font-size: 13px; }
+.paper { background: #fff; color: #000; margin: 16px auto; }
+.paper hr { border: 0; border-top: 1px dashed #000; margin: 10px 0; }
+.row { display: flex; justify-content: space-between; gap: 8px; }
+.center { text-align: center; }
+.right { text-align: right; }
+.muted { color: #666; }
+
+.receipt { page: receipt; width: 302px; padding: 16px; font: 13px/1.4 'Courier New', monospace; }
+.receipt .shop { font: 700 22px Georgia, serif; }
+.receipt .line { margin-top: 8px; }
+.receipt .big { font-weight: 700; font-size: 18px; }
+
+.a4 { page: a4; width: 794px; min-height: 1123px; display: flex; flex-direction: column; font: 14px/1.5 system-ui, sans-serif; color: #25252b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.a4-head { background: var(--maroon); color: #fff; padding: 32px 48px; border-bottom: 6px solid var(--gold); display: flex; justify-content: space-between; align-items: flex-end; }
+.a4-shop { font: 700 36px Georgia, serif; color: var(--gold); }
+.a4-title { font: 700 22px Georgia, serif; }
+.a4-meta { display: flex; justify-content: space-between; padding: 28px 48px; }
+.a4-table { width: calc(100% - 96px); margin: 0 48px; border-collapse: collapse; }
+.a4-table th { background: var(--maroon); color: #fff; padding: 10px 12px; text-align: left; }
+.a4-table th.right { text-align: right; }
+.a4-table td { padding: 10px 12px; border-bottom: 1px solid #eee; }
+.a4-totals { width: 300px; margin: 24px 48px 0 auto; }
+.a4-totals .row { padding: 6px 0; }
+.a4-grand { border-top: 3px solid var(--gold); margin-top: 6px; padding-top: 12px !important; font: 700 22px Georgia, serif; color: var(--maroon); }
+.a4-foot { margin-top: auto; padding: 24px 48px; border-top: 1px solid #ddd; color: #555; }
+
+@page receipt { size: 80mm auto; margin: 3mm; }
+@page a4 { size: A4; margin: 0; }
+
+@media print {
+  #root, .toolbar { display: none !important; }
+  .overlay { position: static; background: none; padding: 0; overflow: visible; }
+  .paper { margin: 0; }
+}

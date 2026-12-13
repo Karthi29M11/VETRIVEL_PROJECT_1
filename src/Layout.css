@@ -1,0 +1,17 @@
+/* Sidebar stays fixed; the sidebar and the page scroll separately */
+.layout { flex-wrap: nowrap; height: 100vh; min-height: 0; overflow: hidden; }
+.sidebar { height: 100vh; overflow-y: auto; }
+main { height: 100vh; overflow-y: auto; min-width: 0; }
+main > * { flex-shrink: 0; } /* keep blocks their full height instead of squeezing them */
+
+main::-webkit-scrollbar, .sidebar::-webkit-scrollbar { width: 10px; }
+main::-webkit-scrollbar-thumb { background: var(--maroon); border-radius: 8px; border: 2px solid var(--bg); }
+main::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(232, 182, 71, 0.6); border-radius: 8px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+
+/* On a narrow window go back to one normal scrolling page */
+@media (max-width: 800px) {
+  .layout { flex-wrap: wrap; height: auto; overflow: visible; }
+  .sidebar, main { height: auto; overflow: visible; }
+}

@@ -1,0 +1,64 @@
+/* "Silk loom" theme: gold thread highlights, woven sidebar, soft animations */
+:root { --maroon-deep: #4a0c21; --gold-soft: #fff1c9; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes rowIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shimmer { from { background-position: 0 0; } to { background-position: 200% 0; } }
+@keyframes grow { from { width: 0; } to { width: 64px; } }
+@keyframes pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* Every page rises in, one block after another */
+main > * { animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+main > :nth-child(2) { animation-delay: 0.06s; }
+main > :nth-child(3) { animation-delay: 0.12s; }
+main > :nth-child(4) { animation-delay: 0.18s; }
+main > :nth-child(5) { animation-delay: 0.24s; }
+main > :nth-child(6) { animation-delay: 0.3s; }
+main > :nth-child(n + 7) { animation-delay: 0.36s; }
+
+h1::after { content: ''; display: block; height: 3px; width: 64px; margin-top: 8px; border-radius: 3px; background: linear-gradient(90deg, var(--gold), var(--maroon)); animation: grow 0.7s 0.2s both; }
+
+/* Woven sidebar with a gold edge */
+.sidebar { background-image: repeating-linear-gradient(45deg, rgba(232, 182, 71, 0.07) 0 2px, transparent 2px 12px), linear-gradient(180deg, #7a1536, var(--maroon-deep)); border-right: 4px solid var(--gold); box-shadow: 4px 0 18px rgba(0, 0, 0, 0.18); }
+.brand { background: linear-gradient(90deg, var(--gold), #fff3c4, var(--gold)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s linear infinite; }
+.sidebar button { transition: transform 0.2s ease, background-color 0.2s ease; }
+.sidebar button:hover:not(.active) { background: rgba(232, 182, 71, 0.18); transform: translateX(6px); }
+.sidebar button.active { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); animation: pop 0.35s ease; }
+
+/* Buttons and inputs */
+button { transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, opacity 0.2s ease; }
+button:hover:not(:disabled) { transform: translateY(-2px); }
+button:active:not(:disabled) { transform: scale(0.96); }
+.primary:hover:not(:disabled) { box-shadow: 0 6px 16px rgba(107, 18, 48, 0.35); }
+input:focus, select:focus { outline: none; border-color: var(--gold) !important; box-shadow: 0 0 0 3px rgba(232, 182, 71, 0.5); }
+
+/* Summary cards: shimmering gold thread on top, lift on hover */
+.card { position: relative; overflow: hidden; border-top: 0; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 4px 16px rgba(107, 18, 48, 0.08); }
+.card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--gold), #fff3c4, var(--gold)); background-size: 200% 100%; animation: shimmer 3s linear infinite; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(107, 18, 48, 0.2); }
+
+/* Tables: maroon header with gold edge, rows slide in, gold bar on hover */
+th { background: linear-gradient(180deg, #7a1536, var(--maroon)); border-bottom: 3px solid var(--gold); letter-spacing: 0.3px; }
+tbody tr { animation: rowIn 0.45s ease both; transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+tbody tr:nth-child(1) { animation-delay: 0.035s; }
+tbody tr:nth-child(2) { animation-delay: 0.07s; }
+tbody tr:nth-child(3) { animation-delay: 0.105s; }
+tbody tr:nth-child(4) { animation-delay: 0.14s; }
+tbody tr:nth-child(5) { animation-delay: 0.175s; }
+tbody tr:nth-child(6) { animation-delay: 0.21s; }
+tbody tr:nth-child(7) { animation-delay: 0.245s; }
+tbody tr:nth-child(8) { animation-delay: 0.28s; }
+tbody tr:nth-child(9) { animation-delay: 0.315s; }
+tbody tr:nth-child(10) { animation-delay: 0.35s; }
+tbody tr:nth-child(n + 11) { animation-delay: 0.38s; }
+tbody tr:nth-child(even) { background: #fcf9f4; }
+tbody tr:hover { background: var(--gold-soft); box-shadow: inset 5px 0 0 var(--gold); }
+
+/* Pop-ups (bill and tags) */
+.overlay { animation: fadeIn 0.2s ease; }
+.overlay .paper { animation: rise 0.4s ease both; }
+.error, .success { animation: rise 0.35s ease both; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { *, *::before, *::after { animation: none !important; transition: none !important; } }
